@@ -9,6 +9,7 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.Arrays;
 import java.util.List;
+import java.util.UUID;
 
 @Service
 public class OrderService {
@@ -38,5 +39,9 @@ public class OrderService {
     public List<OrderEntity> getOutsideOrders(){
         List<String> methods = Arrays.asList(DELIVERY, CARRYOUT);
         return  this.orderRepository.findAllByMethodIn(methods);
+    }
+
+    public List<OrderEntity> getCustomerOrders(UUID idCustomer){
+        return this.orderRepository.findCustomerOrders(idCustomer);
     }
 }

@@ -22,8 +22,9 @@ public class PizzaController {
     }
 
     @GetMapping
-    public ResponseEntity<Page<PizzaEntity>> getAll(@RequestParam(defaultValue = "0") int page,
-                                                    @RequestParam(defaultValue = "8") int elements) {
+    public ResponseEntity<Page<PizzaEntity>> getAll(
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "8") int elements) {
         return ResponseEntity.ok(this.pizzaService.getAll(page, elements));
     }
 
@@ -33,8 +34,11 @@ public class PizzaController {
     }
 
     @GetMapping("/available")
-    public ResponseEntity<List<PizzaEntity>> getOne() {
-        return ResponseEntity.ok(this.pizzaService.getAvailable());
+    public ResponseEntity<Page<PizzaEntity>> getAvailable(
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "8") int elements,
+            @RequestParam(defaultValue = "price") String sortBy) {
+        return ResponseEntity.ok(this.pizzaService.getAvailable(page, elements, sortBy));
     }
 
     @GetMapping("/name/{name}")
