@@ -2,6 +2,7 @@ package com.platzi_pizza.web.controller;
 
 import com.platzi_pizza.persistence.entity.PizzaEntity;
 import com.platzi_pizza.service.PizzaService;
+import com.platzi_pizza.service.dto.UpdatePizzaPriceDto;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.http.ResponseEntity;
@@ -88,5 +89,14 @@ public class PizzaController {
     @GetMapping("/cheapest/{price}")
     public ResponseEntity<List<PizzaEntity>> getCheapestPizzas(@PathVariable double price) {
         return ResponseEntity.ok(this.pizzaService.getCheapest(price));
+    }
+
+    @PutMapping("/price")
+    public ResponseEntity<Void> updatePrice(@RequestBody UpdatePizzaPriceDto dto) {
+        if (this.pizzaService.exist(dto.getIdPizza())) {
+            this.pizzaService.updatePrice(dto);
+            return ResponseEntity.ok().build();
+        }
+        return ResponseEntity.badRequest().build();
     }
 }
