@@ -1,6 +1,7 @@
 package com.platzi_pizza.service;
 
 import com.platzi_pizza.persistence.entity.OrderEntity;
+import com.platzi_pizza.persistence.projection.OrderSummary;
 import com.platzi_pizza.persistence.repository.OrderRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -25,23 +26,27 @@ public class OrderService {
         this.orderRepository = orderRepository;
     }
 
-    public List<OrderEntity> getAll(){
+    public List<OrderEntity> getAll() {
         List<OrderEntity> orders = this.orderRepository.findAll();
         orders.forEach(o -> System.out.println(o.getCustomer().getName()));
-        return  this.orderRepository.findAll();
+        return this.orderRepository.findAll();
     }
 
-    public List<OrderEntity> getTodayOrders(){
-        LocalDateTime today = LocalDate.now().atTime(0,0);
+    public List<OrderEntity> getTodayOrders() {
+        LocalDateTime today = LocalDate.now().atTime(0, 0);
         return this.orderRepository.findAllByDateAfter(today);
     }
 
-    public List<OrderEntity> getOutsideOrders(){
+    public List<OrderEntity> getOutsideOrders() {
         List<String> methods = Arrays.asList(DELIVERY, CARRYOUT);
-        return  this.orderRepository.findAllByMethodIn(methods);
+        return this.orderRepository.findAllByMethodIn(methods);
     }
 
-    public List<OrderEntity> getCustomerOrders(UUID idCustomer){
+    public List<OrderEntity> getCustomerOrders(UUID idCustomer) {
         return this.orderRepository.findCustomerOrders(idCustomer);
+    }
+
+    public OrderSummary getSummary(UUID idOrder) {
+        return this.orderRepository.getOrderSummary(idOrder);
     }
 }

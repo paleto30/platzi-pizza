@@ -1,6 +1,7 @@
 package com.platzi_pizza.web.controller;
 
 import com.platzi_pizza.persistence.entity.OrderEntity;
+import com.platzi_pizza.persistence.projection.OrderSummary;
 import com.platzi_pizza.service.OrderService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
@@ -42,5 +43,10 @@ public class OrderController {
     public ResponseEntity<List<OrderEntity>> getCustomerOrders(@PathVariable String id) {
         System.out.println(id);
         return  ResponseEntity.ok(this.orderService.getCustomerOrders(UUID.fromString(id)));
+    }
+
+    @GetMapping("/summary/{idOrder}")
+    public ResponseEntity<OrderSummary> getOrderSummary(@PathVariable UUID idOrder){
+        return ResponseEntity.ok(this.orderService.getSummary(idOrder));
     }
 }
